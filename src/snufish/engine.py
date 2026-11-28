@@ -357,6 +357,21 @@ def observed_edges(threshold=0.0):
     return fine, display
 
 
+def setup_edges(inputs, setup):
+    """(fine, display) edges of ``setup``: ``observed_edges``, plus, for a CC smearing table in neutrino
+    energy, the table's true edges in visible energy, so that each fine bin lies inside one table row (a
+    log-spaced fine bin, 0.36 MeV wide at 10 MeV, holds several 0.1 MeV rows: one of them for all would
+    put each level's electron at one energy per fine bin, and a cut on that comb is off by up to 40 %)."""
+    fine, display = observed_edges(setup.threshold)
+    t = setup.smearing_table
+    if t is None or t.true_axis != "neutrino" or setup.channel == "es":
+        return fine, display
+    extra = np.asarray(t.x, float) - inputs["visible_offset_MeV"][setup.channel]
+    extra = extra[(extra > fine[0]) & (extra < fine[-1])]
+    extra = extra[np.min(np.abs(extra[:, None] - fine[None, :]), axis=1) > 1e-9]
+    return np.sort(np.concatenate([fine, extra])), display
+
+
 # Channels without a model of the visible energy: their observed axis is the neutrino energy itself
 # (NC on 40Ar: the de-excitation gammas are not modelled), so a threshold there is a cut in E_nu.
 NEUTRINO_AXIS = ("nc_ar40",)
@@ -637,7 +652,7 @@ def observed_rates(inputs, probabilities, setup, osc, night=True, edges=None):
     bin of observed energy (``observed_edges``, or the given ``edges``: true and
     observed bins alike), after the detector response. The reference path:
     ``component_totals`` and ``component_spectra`` give the same numbers faster."""
-    edges = observed_edges(setup.threshold)[0] if edges is None else np.asarray(edges, dtype=float)
+    edges = setup_edges(inputs, setup)[0] if edges is None else np.asarray(edges, dtype=float)
     matrix, acceptance = _response(inputs, setup, edges)
     seconds, targets = inputs["seconds_per_year"], _targets(inputs, setup)
     g_day, g_night = orbital(inputs, setup)
@@ -672,7 +687,7 @@ def _prepared(inputs, setup, component):
            setup.nu_threshold) + _response_key(setup)
     cache = inputs.__dict__.setdefault("_prepared", {})
     if key not in cache:
-        edges, display = observed_edges(setup.threshold)
+        edges, display = setup_edges(inputs, setup)
         matrix, acceptance = _response(inputs, setup, edges)
         identity = bool(np.array_equal(matrix, np.eye(len(matrix))))
 
