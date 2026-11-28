@@ -35,10 +35,10 @@ Per kt-yr, annual, ⁸B + hep, `--earth prem_full`, SOLAR's night:
 |---|---|---|---|---|---|
 | CC `ar40_marley` (SNOwGLoBES 2018 table) | E<sub>ν</sub> | 1552 | 1331 | 819 | 2.76 |
 | CC `ar40_marley1_allowed` (MARLEY v1.2.1, DUNE's samples, SOLAR) | E<sub>ν</sub> | 2416 | 2041 | 1254 | 4.17 |
-| CC `ar40_marley1_allowed` | T<sub>e</sub> | 1211 | 144 | 12.7 | 0 |
+| CC `ar40_marley1_allowed` | T<sub>e</sub> | 1194 | 170.5 | 9.41 | 0 |
 | CC `ar40_marley1_bhattacharya2009` (v1 file, MARLEY 2's form factors) | E<sub>ν</sub> | 2306 | 1943 | 1186 | 3.81 |
 | CC `ar40_marley2_bhattacharya2009` (MARLEY 2) | E<sub>ν</sub> | 2267 | 1903 | 1151 | 3.65 |
-| CC `ar40_marley2_bhattacharya2009` | T<sub>e</sub> | 1141 | 132 | 11.5 | 0 |
+| CC `ar40_marley2_bhattacharya2009` | T<sub>e</sub> | 1125 | 156.5 | 8.51 | 0 |
 | ES (BKS) | E<sub>ν</sub> | 1081 | 610 | 276 | 0.411 |
 | ES (BKS) | T<sub>e</sub> | 360 | 93.0 | 22.6 | 0.0177 |
 | NC (default: measured discrete 1⁺ + HF+CRPA continuum) | E<sub>ν</sub> | 105.7 | 105.7 | 105.7 | 0.746 |
@@ -71,10 +71,19 @@ SNUfish's default NC model gives 3.7 times as much (see [status-of-inputs.md](st
 (`ar40_marley` is 35 % lower). ES agrees to +0.1 to +4 % (E<sub>ν</sub>) and +0.5 to +4 % (T<sub>e</sub>): fluxes, oscillation and
 exposure are the same. SNOwGLoBES's NC table has negative values at 8–9 MeV, which both set to zero.
 
-**Not reproduced.** The thesis's CC T<sub>e</sub> column (1150, 156, 8.36 above 5, 8, 10 MeV) does not follow the same
-ladder: `ar40_marley1_allowed` with its own levels gives 1211, 144 and 12.7 (about 1193, 142, 12.4 with the thesis's
-conventions): 4 % above the thesis above 5 MeV, 9 % below above 8 MeV, 48 % above above 10 MeV. The electron spectrum behind the
-thesis column is not known.
+**CC T<sub>e</sub>.** The thesis's CC T<sub>e</sub> column (1150, 156, 8.36 above 5, 8, 10 MeV) is the generator's
+`marley2009` electron spectrum: each level of MARLEY v1.2.1's `ve40ArCC_Bhattacharya2009.react` in the allowed
+approximation, T<sub>e</sub> = E<sub>ν</sub> − 1.50441 MeV − E<sub>x</sub>. Run with SNUfish's B16-GS98 ⁸B + hep spectra
+it gives 1190, 167 and 8.93, the shape of the thesis column; SNUfish's `ar40_marley1_allowed` gives 1194, 170.5 and 9.41
+with SOLAR's settings. What is left (−3 to −6 %) is the ⁸B shape of Bahcall et al. 1996 in the thesis, which weighs
+more the higher the cut. The generator reads only 3-column level lines: with a MARLEY 2.0 react file (its header line
+`0 1000180400 0` has 3 columns, and the measured levels carry a fourth, their error) it takes the header for a level
+and gives rates of about 10¹¹.
+
+Until 2026-11-28 SNUfish's own column was 1211, 144 and 12.7: the true spectrum of a CC channel sits on the log-spaced
+fine grid (0.36 MeV wide at 10 MeV), and each fine bin took the row of the 0.1 MeV electron smearing table at its
+centre, so each level's electron came out at one energy per fine bin and the cuts fell on that comb. The fine grid
+now holds the table's true edges (`engine.setup_edges`); a uniform 0.05 MeV grid gives the same to 0.6 %.
 
 ## Phase I paper
 
@@ -85,7 +94,7 @@ the v1 reaction file's 15 measured levels (below 8 MeV), which carry all of its 
 model without levels takes MARLEY 2's).
 
 - `snufish_rates.tex`: one macro per rate, `\snufishRate<CC|ES|NC><Enu|Te><One|Five>`, e.g.
-  `\snufishRateCCTeFive` → $1.21\times10^{3}$, plus `\snufishVersion` and `\snufishCommit`;
+  `\snufishRateCCTeFive` → $1.19\times10^{3}$, plus `\snufishVersion` and `\snufishCommit`;
 - `snufish_rates_table.tex`: the booktabs tabular for the paper's appendix table;
 - `snufish_rates.json`: day, night and annual rates with the settings and the SNUfish version.
 
@@ -98,7 +107,7 @@ Annual, per kt-yr, ⁸B + hep, `ar40_marley1_allowed`:
 |---|---|---|---|
 | E<sub>ν</sub> > 1 MeV | 2426 | 1281 | 105.7 |
 | E<sub>ν</sub> > 5 MeV | 2416 | 1081 | 105.7 |
-| T<sub>e</sub> > 5 MeV | 1211 | 360 | – |
+| T<sub>e</sub> > 5 MeV | 1194 | 360 | – |
 
 ### Day-night asymmetry of CC and ES
 
@@ -108,9 +117,9 @@ rates and asymmetries per threshold, and the spectra in 1 MeV bins). `tests/test
 
 | T<sub>e</sub> > | A<sub>CC</sub> | A<sub>ES</sub> | A<sub>ES</sub>/A<sub>CC</sub> | one-number estimate |
 |---|---|---|---|---|
-| 5 MeV | 4.97 % | 2.43 % | 0.49 | 0.63 |
-| 8 MeV | 6.00 % | 3.05 % | 0.51 | 0.63 |
-| 10 MeV | 6.58 % | 3.51 % | 0.53 | 0.64 |
+| 5 MeV | 4.98 % | 2.43 % | 0.49 | 0.63 |
+| 8 MeV | 5.93 % | 3.05 % | 0.52 | 0.63 |
+| 10 MeV | 6.60 % | 3.51 % | 0.53 | 0.64 |
 
 The one-number estimate, (1 − r)P/(P + r(1 − P)) with the CC-weighted day survival probability P ≈ 0.31 and the
 ν<sub>x</sub>/ν<sub>e</sub> ES rate ratio r ≈ 0.15, holds at a single neutrino energy. Above the same T<sub>e</sub>, CC samples

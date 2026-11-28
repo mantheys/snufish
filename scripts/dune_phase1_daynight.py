@@ -80,16 +80,16 @@ def compute(bin_width=1.0):
     osc = engine.oscillation(engine.parameters(inputs, "nufit60_global", SOLAR))
     channel_setups = setups(inputs)
 
-    fine = engine.observed_edges(0.0)[0]
-    for t in THRESHOLDS:  # each threshold a fine edge, so the cuts are exact
-        if not np.any(np.isclose(fine, t, rtol=0, atol=1e-9)):
-            fine = np.sort(np.append(fine, t))
-    centres = 0.5 * (fine[1:] + fine[:-1])
     coarse = np.arange(0.0, T_MAX + bin_width / 2, bin_width)
 
     spectra, integrated = {}, {}
     for ch, setup in channel_setups.items():
         engine.check(inputs, setup)
+        fine = engine.setup_edges(inputs, setup.replace(threshold=0.0))[0]  # CC: one smearing row per fine bin
+        for t in THRESHOLDS:  # each threshold a fine edge, so the cuts are exact
+            if not np.any(np.isclose(fine, t, rtol=0, atol=1e-9)):
+                fine = np.sort(np.append(fine, t))
+        centres = 0.5 * (fine[1:] + fine[:-1])
         day, night = fine_spectra(inputs, probabilities, setup, osc, fine)
         d, n = engine.rebin(day, fine, coarse), engine.rebin(night, fine, coarse)
         with np.errstate(invalid="ignore", divide="ignore"):

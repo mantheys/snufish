@@ -305,6 +305,21 @@ def test_electron_alone_drops_the_level_energy(inputs):
 
 
 
+def test_electron_cuts_do_not_alias_on_the_fine_grid(inputs):
+    """Each fine bin lies inside one row of the electron's smearing table (engine.setup_edges): a cut on T_e agrees
+    with a uniform 0.05 MeV grid. With one row per log-spaced fine bin (0.36 MeV wide at 10 MeV), T_e > 10 MeV was
+    off by +36 % and T_e > 8 MeV by -15 %."""
+    osc = engine.oscillation(engine.parameters(inputs, "juno_2025"))
+    marley = "ar40_marley1_allowed"
+    table = engine.electron_smearing(inputs, "cc_nue_ar40", marley, 0.0)
+    setup = engine.Setup(detector="argon", channel="cc_nue_ar40", xsec_model=marley, smearing_table=table)
+    uniform = np.round(np.arange(0.0, 25.0001, 0.05), 6)
+    spectrum = engine.observed_rates(inputs, Vacuum(), setup, osc, False, edges=uniform)["B8"]["day"]
+    for t in (5.0, 8.0, 10.0):
+        fine = engine.totals(engine.observed_rates(inputs, Vacuum(), setup.replace(threshold=t), osc, False))["B8"]["day"]
+        assert fine == pytest.approx(spectrum[uniform[:-1] >= t - 1e-9].sum(), rel=0.01), t
+
+
 def with_levels(inputs, shifts):
     """A copy of the inputs with synthetic B(GT)-shifted tables of the default argon CC model."""
     data = dict(inputs.data, xsec={k: dict(v) for k, v in inputs.data["xsec"].items()})

@@ -304,6 +304,16 @@ export function observedEdges(threshold = 0) {
   return [fine, display];
 }
 
+export function setupEdges(inputs, setup) {
+  // [fine, display] edges of the setup (engine.setup_edges): observedEdges, plus, for a CC smearing table in
+  // neutrino energy, the table's true edges in visible energy, so that each fine bin lies inside one table row
+  const [fine, display] = observedEdges(setup.threshold), t = setup.smearing_table;
+  if (!t || t.true_axis !== "neutrino" || setup.channel === "es") return [fine, display];
+  const shift = inputs.data.visible_offset_MeV[setup.channel], lo = fine[0], hi = fine[fine.length - 1];
+  const extra = t.x.map((x) => x - shift).filter((e) => e > lo && e < hi && !fine.some((f) => Math.abs(f - e) <= 1e-9));
+  return [[...fine, ...extra].sort((x, y) => x - y), display];
+}
+
 // channels without a visible-energy model: the observed axis is E_nu itself (engine.NEUTRINO_AXIS in Python)
 export const NEUTRINO_AXIS = ["nc_ar40"];
 export const observable = (channel) => (NEUTRINO_AXIS.includes(channel) ? "Neutrino energy E<sub>ν</sub> (MeV)"
@@ -584,7 +594,7 @@ function visible(inputs, setup, kind, energy, density, edges) {
 export function observedRates(inputs, probabilities, setup, osc, night = true) {
   // {component: {day, night}}: interactions per kton-year in each fine bin of observed energy, after the response.
   // The reference path: componentTotals and componentSpectra give the same numbers faster.
-  const [edges] = observedEdges(setup.threshold), [rows, acceptance] = response(inputs, setup, edges);
+  const [edges] = setupEdges(inputs, setup), [rows, acceptance] = response(inputs, setup, edges);
   const nb = edges.length - 1, seconds = inputs.data.seconds_per_year, targets = targetsOf(inputs, setup);
   const [gDay, gNight] = orbital(inputs, setup);
   const out = {};
@@ -630,7 +640,7 @@ function prepared(inputs, setup, component) {
   const key = [component, setup.detector, setup.channel, setup.es_model, setup.xsec_model, responseKey(setup)].join("|");
   inputs.preparedCache ||= new Map();
   if (!inputs.preparedCache.has(key)) {
-    const [edges, display] = observedEdges(setup.threshold), [rows, acceptance] = response(inputs, setup, edges);
+    const [edges, display] = setupEdges(inputs, setup), [rows, acceptance] = response(inputs, setup, edges);
     const nb = edges.length - 1, nd = display.length - 1, index = rebinIndex(edges, display);
     const identity = rows.every((r) => r === null);
     const accepted = rows.map((r, j) => (r === null ? acceptance[j] : r.reduce((t, v, m) => t + v * acceptance[m], 0)));

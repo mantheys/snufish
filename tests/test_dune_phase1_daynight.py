@@ -15,7 +15,7 @@ DRIVER = ROOT / "contributions" / "nufast-earth" / "scripts" / "b3_driver"
 pytestmark = pytest.mark.skipif(not DRIVER.exists(), reason="NuFast-Earth driver not built")
 
 # T_e threshold (MeV): (A_CC, A_ES), A_DN = 2 (N - D) / (N + D)
-PINNED = {5.0: (0.04968, 0.02428), 8.0: (0.05999, 0.03052), 10.0: (0.06578, 0.03512)}
+PINNED = {5.0: (0.04983, 0.02429), 8.0: (0.05927, 0.03053), 10.0: (0.06597, 0.03511)}
 
 
 def load(name):
