@@ -1,4 +1,4 @@
-"""snufish.rate and snufish.cross_section (snufish.api): the same numbers as the engine calls the command line
+"""snufish.rate, snufish.spectrum and snufish.cross_section (snufish.api): the same numbers as the engine calls the command line
 and the scripts make, quiet, with real exceptions."""
 
 import dataclasses
@@ -89,6 +89,39 @@ def test_adn_and_annual(inputs):
     assert 0 < r.adn < 0.1
 
 
+@pytest.mark.parametrize("channel, detector, changes", DAY_CASES)
+def test_day_spectrum_is_the_engines(inputs, channel, detector, changes):
+    setup = engine.Setup(channel=channel, detector=detector, components=("B8", "hep"), **changes)
+    per = engine.component_spectra(inputs, ExactProbabilities(), setup,
+                                   engine.oscillation(engine.parameters(inputs, "nufit61_global")), night=False)
+    s = snufish.spectrum(channel, detector, components=("B8", "hep"), night=False, **changes)
+    assert np.array_equal(s.day, per["B8"]["day"] + per["hep"]["day"])
+    assert np.array_equal(s.edges, engine.setup_edges(inputs, setup)[1]) and len(s.day) == len(s.edges) - 1
+    assert s.observable == engine.observable(channel)
+    assert np.all(np.isnan(s.night)) and np.all(np.isnan(s.annual))
+    # the spectrum sums to the rate
+    r = snufish.rate(channel, detector, components=("B8", "hep"), night=False, **changes)
+    assert s.day.sum() == pytest.approx(r.day, rel=1e-12)
+
+
+def test_spectrum_object():
+    s = snufish.spectrum("es", "water", threshold=3.49, night=False)
+    with pytest.raises(ValueError):
+        s.day[0] = 1.0  # read-only
+    assert np.array_equal(s.per_mev("day"), s.day / np.diff(s.edges))
+    assert np.all((s.centres > s.edges[:-1]) & (s.centres < s.edges[1:]))
+    assert s.day[s.edges[1:] <= 3.49].sum() == 0.0  # nothing below the threshold
+    json.dumps(s.to_dict())
+
+
+@needs_driver
+def test_annual_spectrum_sums_to_the_rate():
+    kwargs = dict(components=("B8", "hep"), site="SURF", night_fraction=0.507, nu_threshold=5.0)
+    s, r = snufish.spectrum("cc_nue_ar40", "argon", **kwargs), snufish.rate("cc_nue_ar40", "argon", **kwargs)
+    for period in ("day", "night", "annual"):
+        assert getattr(s, period).sum() == pytest.approx(getattr(r, period), rel=1e-12)
+
+
 def test_night_without_driver(monkeypatch):
     def missing():
         raise FileNotFoundError("b3_driver not built: cd contributions/nufast-earth/scripts && make")
@@ -96,6 +129,8 @@ def test_night_without_driver(monkeypatch):
     monkeypatch.setattr("snufish.scan._nufast_driver", missing)
     with pytest.raises(snufish.NightUnavailableError, match="night=False"):
         snufish.rate("es", "water")
+    with pytest.raises(snufish.NightUnavailableError):
+        snufish.spectrum("es", "water")
 
 
 def test_cross_section_is_what_the_rates_use(inputs):
@@ -137,6 +172,7 @@ def test_errors(call, error, match):
 
 def test_quiet(capsys):
     snufish.rate("es", "water", night=False)
+    snufish.spectrum("es", "water", night=False)
     snufish.cross_section("es", 10.0)
     captured = capsys.readouterr()
     assert captured.out == "" and captured.err == ""
@@ -153,11 +189,14 @@ def test_result_object():
 
 
 def test_keywords_follow_setup():
-    """Every Setup field is a keyword of rate, and rate's own keywords do not shadow one (drift test)."""
+    """Every Setup field is a keyword of rate and spectrum, and their own keywords do not shadow one (drift test)."""
     assert api.SETUP_FIELDS == tuple(f.name for f in dataclasses.fields(engine.Setup))
+    assert inspect.signature(snufish.rate).parameters.keys() == inspect.signature(snufish.spectrum).parameters.keys()
     own = set(inspect.signature(snufish.rate).parameters) - {"channel", "detector", "setup"}
     assert not own & set(api.SETUP_FIELDS)
 
 
 def test_public_names():
-    assert set(snufish.__all__) == {"NightUnavailableError", "Rate", "__version__", "cross_section", "rate"}
+    assert set(snufish.__all__) == {"NightUnavailableError", "Rate", "Spectrum", "__version__", "cross_section",
+                                  "rate", "spectrum"}
+
