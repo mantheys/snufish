@@ -436,10 +436,21 @@ def _kernels(inputs, setup, component, edges):
         elif setup.channel == "es":
             cache[key] = tuple(_es_recoil_bins(inputs, setup, flavour, energy, edges) for flavour in ("nue", "numu"))
         else:
-            e, sigma = inputs.xsec[setup.channel][setup.xsec_model]
-            s = np.interp(energy, e, sigma, left=0.0, right=0.0)  # zero outside the table
-            cache[key] = np.where(energy < inputs["xsec_thresholds_MeV"].get(setup.channel, 0.0), 0.0, s)
+            cache[key] = cross_section(inputs, setup.channel, energy, setup.xsec_model)
     return cache[key]
+
+
+def cross_section(inputs, channel, energy, xsec_model="default", es_model="bks", flavour="nue", t_min=0.0):
+    """sigma(E) in cm^2 per target at neutrino energies ``energy`` (MeV), as the rates use it. A CC or NC
+    channel: its ``xsec_model`` table, linear in E, zero outside the table and below the channel's threshold
+    (``es_model``, ``flavour`` and ``t_min`` are not used). ES: per electron, for ``flavour`` "nue" or "numu"
+    (nu_tau as nu_mu), with recoils above ``t_min`` MeV, for the ``es_model``."""
+    energy = np.asarray(energy, dtype=float)
+    if channel == "es":
+        return _es_recoil_bins(inputs, Setup(es_model=es_model), flavour, energy, [t_min, np.inf])[:, 0]
+    e, sigma = inputs.xsec[channel][xsec_model]
+    s = np.interp(energy, e, sigma, left=0.0, right=0.0)  # zero outside the table
+    return np.where(energy < inputs["xsec_thresholds_MeV"].get(channel, 0.0), 0.0, s)
 
 
 def _es_recoil_bins(inputs, setup, flavour, energy, edges):
