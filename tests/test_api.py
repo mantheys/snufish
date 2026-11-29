@@ -2,6 +2,7 @@
 and the scripts make, quiet, with real exceptions."""
 
 import dataclasses
+import importlib
 import importlib.util
 import inspect
 import json
@@ -200,3 +201,22 @@ def test_public_names():
     assert set(snufish.__all__) == {"NightUnavailableError", "Rate", "Spectrum", "__version__", "cross_section",
                                   "rate", "spectrum"}
 
+
+@pytest.mark.parametrize("module", ["snufish", "snufish.api", "snufish.engine", "snufish.export", "snufish.spec",
+                                    "snufish.contribution"])
+def test_public_names_exist_and_are_documented(module):
+    """Every name in a module's __all__ exists and is on docs/api.md (drift test)."""
+    mod = importlib.import_module(module)
+    page = (ROOT / "docs" / "api.md").read_text()
+    for name in mod.__all__:
+        assert hasattr(mod, name), f"{module}.{name}"
+        assert f"`{name}`" in page or f".{name}`" in page, f"{module}.{name} is not on docs/api.md"
+
+
+def test_docs_examples_run():
+    """The >>> examples of docs/api.md give the outputs shown there."""
+    import doctest
+
+    result = doctest.testfile(str(ROOT / "docs" / "api.md"), module_relative=False,
+                              optionflags=doctest.ELLIPSIS | doctest.NORMALIZE_WHITESPACE)
+    assert result.attempted > 0 and result.failed == 0

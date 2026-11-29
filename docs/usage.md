@@ -229,6 +229,9 @@ All in `build/data/`, one row per series with arrays in the cells.
 
 ## Python API
 
+For rates, spectra and cross sections in one call (`snufish.rate`, `snufish.spectrum`,
+`snufish.cross_section`) and the list of public names, see [api.md](api.md). Below: the engine itself.
+
 The engine takes an inputs dict and a probability provider
 ([architecture.md](architecture.md#engine)). With the app tables:
 

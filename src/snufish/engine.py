@@ -39,6 +39,14 @@ import numpy as np
 from .reference.xsec import es_above
 from .spec import pmns
 
+# Public and stable (docs/api.md); every other name may change in any release.
+__all__ = [
+    "ES_MODELS", "PARAMETERS", "PERIODS", "QUANTITY_NAMES", "STATUSES",
+    "Inputs", "Setup", "Table", "TableProbabilities",
+    "budget", "check", "combine", "component_spectra", "component_totals", "cross_section", "electron_smearing",
+    "flux_summary", "oscillation", "parameters", "quantity_value", "spectra", "statistical_sigma", "totals",
+]
+
 PARAMETERS = ("sin2_theta12", "sin2_theta13", "sin2_theta23", "delta_cp_deg", "dm2_21_eV2", "dm2_31_eV2")
 DISPLAY = {"pp": "pp", "pep": "pep", "hep": "hep", "Be7": "7Be", "B8": "8B", "N13": "13N", "O15": "15O",
            "F17": "17F"}

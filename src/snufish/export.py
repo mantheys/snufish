@@ -35,6 +35,8 @@ from .scan import SPLIT_KM, _with_oscillation, day_fractions, night_grid, night_
 from .solar import COMPONENTS, models, production_weights
 from .spec import load_spec
 
+__all__ = ["ExactProbabilities", "collect_inputs"]  # public and stable (docs/api.md); the rest is internal
+
 # Measured total 8B flux (SNO neutral current, all flavours), the constraint
 # Super-Kamiokande applies: 5.25e6 cm^-2 s^-1 +- 3.81% (arXiv:2312.12907, fig. 42).
 B8_MEASURED = {"flux": 5.25e6, "error": 0.0381, "source": "SNO NC, as applied in arXiv:2312.12907"}
