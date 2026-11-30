@@ -264,6 +264,7 @@ list. `web/engine.js` agrees with `snufish.engine` to ~1e-14
 | [docs/status-of-inputs.md](docs/status-of-inputs.md) | Which inputs are the state of the art, which are legacy or approximations, and why (literature as of 2026) |
 | [docs/sources.md](docs/sources.md) | Every input with its source: solar models, spectra, oscillation sets, Earth models, sites, cross sections, detectors, measurements, tools |
 | [docs/usage.md](docs/usage.md) | Command line, Python API, plotipus lists, output frames, the calculator, deployment |
+| [docs/api.md](docs/api.md) | Inline Python use (`snufish.rate`, `snufish.spectrum`, `snufish.cross_section`) and the public names |
 | [docs/crosschecks.md](docs/crosschecks.md) | Published numbers recomputed: reproduced, not reproduced, measurements |
 | [docs/status.md](docs/status.md) | What is missing, known limitations and open questions |
 | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | Contributing a tool's results |

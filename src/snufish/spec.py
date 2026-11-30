@@ -8,6 +8,8 @@ import yaml
 
 from .paths import benchmarks_dir
 
+__all__ = ["Spec", "available_benchmarks", "load_spec", "pmns"]  # public and stable (docs/api.md)
+
 
 @dataclass
 class Spec:

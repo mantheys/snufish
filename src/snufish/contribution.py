@@ -12,6 +12,9 @@ import yaml
 from .paths import contributions_dir
 from .spec import load_spec, pmns
 
+# public and stable (docs/api.md); the rest is internal
+__all__ = ["find_contributions", "load_contribution", "load_response", "validate", "write_contribution"]
+
 META_REQUIRED = {
     "tool": "catalogue id of the tool (catalogue/tools/<tool>.yaml)",
     "tool_version": "release or tag used",

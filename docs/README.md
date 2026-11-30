@@ -14,6 +14,7 @@ asymmetries and uncertainty budgets (command line and web page). The
 | [status-of-inputs.md](status-of-inputs.md) | know which inputs are the state of the art (and compete), which are legacy and which are approximations, and why |
 | [sources.md](sources.md) | find where every number comes from: solar models, spectra, oscillation parameters, Earth models, sites, cross sections, detectors, measurements, tools |
 | [usage.md](usage.md) | run the command line, call the engine from Python, make plots, use and deploy the calculator |
+| [api.md](api.md) | compute rates, spectra and cross sections inline from a script or notebook; what is public in Python |
 | [crosschecks.md](crosschecks.md) | see which published numbers SNUfish reproduces, which it does not, and its predictions for measurements |
 | [dune-solar-tables.md](dune-solar-tables.md) | reproduce the CC, ES and NC rate tables of DUNE solar analyses in SOLAR's conventions, and write the raw rates of the DUNE solar Phase I paper |
 | [release.md](release.md) | make a citable release (prepared, not done) |
