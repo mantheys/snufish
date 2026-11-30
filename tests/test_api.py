@@ -8,6 +8,7 @@ import inspect
 import json
 import math
 import os
+import re
 from pathlib import Path
 
 import numpy as np
@@ -211,6 +212,26 @@ def test_public_names_exist_and_are_documented(module):
     for name in mod.__all__:
         assert hasattr(mod, name), f"{module}.{name}"
         assert f"`{name}`" in page or f".{name}`" in page, f"{module}.{name} is not on docs/api.md"
+
+
+def _surface_rows():
+    """Module -> the backticked names of its row in the "public surface" table of docs/api.md."""
+    page = (ROOT / "docs" / "api.md").read_text()
+    rows = {}
+    for line in page.split("## The public surface", 1)[1].splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 2 and cells[0].startswith("`snufish"):
+            rows[cells[0].strip("`")] = set(re.findall(r"`([A-Za-z_][A-Za-z0-9_]*)`", cells[1]))
+    return rows
+
+
+@pytest.mark.parametrize("module", ["snufish", "snufish.api", "snufish.engine", "snufish.export", "snufish.spec",
+                                    "snufish.contribution"])
+def test_public_surface_table_matches_all(module):
+    """The module's row of the public-surface table lists exactly its __all__ (both ways)."""
+    rows = _surface_rows()
+    listed = rows[module] | (rows["snufish"] - {"__version__"} if module == "snufish.api" else set())
+    assert listed == set(importlib.import_module(module).__all__)
 
 
 def test_docs_examples_run():

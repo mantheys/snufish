@@ -43,7 +43,7 @@ from .spec import pmns
 __all__ = [
     "ES_MODELS", "PARAMETERS", "PERIODS", "QUANTITY_NAMES", "STATUSES",
     "Inputs", "Setup", "Table", "TableProbabilities",
-    "budget", "check", "combine", "component_spectra", "component_totals", "cross_section", "electron_smearing",
+    "budget", "check", "combine", "component_spectra", "component_totals", "cross_section",
     "flux_summary", "oscillation", "parameters", "quantity_value", "spectra", "statistical_sigma", "totals",
 ]
 

@@ -88,7 +88,7 @@ A threshold scan in a loop:
 (`threshold` is on the visible energy E<sub>ν</sub> − Q, the electron plus
 the de-excitation gammas; a cut on the electron alone, T<sub>e</sub>, takes
 `smearing_table=snufish.engine.electron_smearing(...)` as in
-`scripts/dune_phase1_rates.py`.)
+`scripts/dune_phase1_rates.py`; that builder is internal, not frozen.)
 
 The DUNE solar Phase I numbers (CC 2416, ES 1081, NC 105.7 per kt·yr above
 E<sub>ν</sub> = 5 MeV, annual) come out of `snufish.rate` with the script's
@@ -161,13 +161,14 @@ or for ES the cross section per electron with recoils above `t_min`
 |---|---|
 | `snufish` | `rate`, `spectrum`, `cross_section`, `Rate`, `Spectrum`, `NightUnavailableError`, `__version__` |
 | `snufish.api` | the above, and `inputs` (the engine's inputs of the repository, built once per process) |
-| `snufish.engine` | `Inputs`, `Setup` and its fields, `Table`, `TableProbabilities`, `check`, `parameters`, `oscillation`, `component_totals`, `component_spectra`, `combine`, `totals`, `flux_summary`, `quantity_value`, `statistical_sigma`, `budget`, `spectra`, `cross_section`, `electron_smearing`; the constants `PARAMETERS`, `PERIODS`, `QUANTITY_NAMES`, `ES_MODELS`, `STATUSES` |
+| `snufish.engine` | `Inputs`, `Setup` and its fields, `Table`, `TableProbabilities`, `check`, `parameters`, `oscillation`, `component_totals`, `component_spectra`, `combine`, `totals`, `flux_summary`, `quantity_value`, `statistical_sigma`, `budget`, `spectra`, `cross_section`; the constants `PARAMETERS`, `PERIODS`, `QUANTITY_NAMES`, `ES_MODELS`, `STATUSES` |
 | `snufish.export` | `collect_inputs`, `ExactProbabilities` |
 | `snufish.spec` | `load_spec`, `Spec`, `pmns`, `available_benchmarks` |
 | `snufish.contribution` | `load_contribution`, `find_contributions`, `validate`, `write_contribution`, `load_response` |
 
 Internal: every name starting with `_`; the internals of `build`,
 `sections`, `pkl`, `scan` and `uncertainty` (their interface is the command
-line); `crust`, `earth3d`, `plotipus_plugin`, `paths`. The lower-level
+line); `crust`, `earth3d`, `plotipus_plugin`, `paths`; in `engine`, the T<sub>e</sub>
+smearing builder `electron_smearing` (public once someone needs it). The lower-level
 reference solvers listed in [usage.md](usage.md#python-api) stay usable but
 are not frozen.
