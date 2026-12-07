@@ -147,6 +147,7 @@ interpolate the tables once. Other modules:
 | File | Role |
 |---|---|
 | `app.js` | the form, presets, published checks, sharing links, result rendering; the last 12 results kept by setup |
+| `share.js` | what a shared link names: its keys, the preset names and the result-template ids (public; snapshot in `tests/test_public_api.py`) |
 | `budget-worker.js` | the calculator's refinement: the budget and spectra with 1000 draws off the main thread |
 | `load.js` | the table loader shared by the pages and the worker |
 | `plots.js` | Plotly figures in plotipus's look |

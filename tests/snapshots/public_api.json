@@ -1,0 +1,2148 @@
+{
+ "cli": {
+  "budget": {
+   "--n": {
+    "action": "Store",
+    "choices": null,
+    "default": 400,
+    "nargs": null,
+    "required": false,
+    "type": "int"
+   },
+   "--seed": {
+    "action": "Store",
+    "choices": null,
+    "default": 1,
+    "nargs": null,
+    "required": false,
+    "type": "int"
+   },
+   "--sets": {
+    "action": "Store",
+    "choices": null,
+    "default": [
+     "juno_2025",
+     "solar_global_2024"
+    ],
+    "nargs": "+",
+    "required": false,
+    "type": null
+   },
+   "--solar_model": {
+    "action": "Store",
+    "choices": null,
+    "default": "b23_mb22m",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--tables": {
+    "action": "Store",
+    "choices": null,
+    "default": null,
+    "nargs": null,
+    "required": false,
+    "type": null
+   }
+  },
+  "build": {
+   "--benchmark": {
+    "action": "Store",
+    "choices": null,
+    "default": null,
+    "nargs": "*",
+    "required": false,
+    "type": null
+   },
+   "--extra": {
+    "action": "Store",
+    "choices": null,
+    "default": [],
+    "nargs": "*",
+    "required": false,
+    "type": null
+   },
+   "--out": {
+    "action": "Store",
+    "choices": null,
+    "default": null,
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--skip_invalid": {
+    "action": "StoreTrue",
+    "choices": null,
+    "default": false,
+    "nargs": 0,
+    "required": false,
+    "type": null
+   }
+  },
+  "export-app": {
+   "--dm21": {
+    "action": "Store",
+    "choices": null,
+    "default": [
+     3.0,
+     11.0,
+     0.2
+    ],
+    "nargs": 3,
+    "required": false,
+    "type": "float"
+   },
+   "--inputs-only": {
+    "action": "StoreTrue",
+    "choices": null,
+    "default": false,
+    "nargs": 0,
+    "required": false,
+    "type": null
+   },
+   "--jobs": {
+    "action": "Store",
+    "choices": null,
+    "default": null,
+    "nargs": null,
+    "required": false,
+    "type": "int"
+   },
+   "--out": {
+    "action": "Store",
+    "choices": null,
+    "default": "build/app",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--s12": {
+    "action": "Store",
+    "choices": null,
+    "default": [
+     0.24,
+     0.38,
+     0.01
+    ],
+    "nargs": 3,
+    "required": false,
+    "type": "float"
+   }
+  },
+  "export-pkl": {
+   "--datafile": {
+    "action": "Store",
+    "choices": null,
+    "default": "Solar_Neutrino_Spectrum",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--earth_model": {
+    "action": "Store",
+    "choices": null,
+    "default": "prem_crust1",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--out": {
+    "action": "Store",
+    "choices": null,
+    "default": "build/pkl",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--parameter_set": {
+    "action": "Store",
+    "choices": null,
+    "default": "solar_global_2024",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--path": {
+    "action": "Store",
+    "choices": null,
+    "default": "theory",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--period": {
+    "action": "Store",
+    "choices": [
+     "none",
+     "day",
+     "night",
+     "annual"
+    ],
+    "default": "none",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--site": {
+    "action": "Store",
+    "choices": null,
+    "default": "Kamioka",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--solar_model": {
+    "action": "Store",
+    "choices": null,
+    "default": "b16_gs98",
+    "nargs": null,
+    "required": false,
+    "type": null
+   }
+  },
+  "export-sections": {
+   "--tables": {
+    "action": "Store",
+    "choices": null,
+    "default": "build/app",
+    "nargs": null,
+    "required": false,
+    "type": null
+   }
+  },
+  "export-xsec": {
+   "--cc_model": {
+    "action": "Store",
+    "choices": null,
+    "default": "ar40_marley1_allowed",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--datafile": {
+    "action": "Store",
+    "choices": null,
+    "default": "xs_comparison",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--marley": {
+    "action": "Store",
+    "choices": null,
+    "default": null,
+    "nargs": null,
+    "required": true,
+    "type": null
+   },
+   "--nc_model": {
+    "action": "Store",
+    "choices": [
+     "default",
+     "vandessel2019",
+     "tornow2025",
+     "snowglobes"
+    ],
+    "default": "default",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--nuebar_model": {
+    "action": "Store",
+    "choices": [
+     "vandessel2019",
+     "vandessel2019_quenched"
+    ],
+    "default": "vandessel2019",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--out": {
+    "action": "Store",
+    "choices": null,
+    "default": "build/pkl",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--path": {
+    "action": "Store",
+    "choices": null,
+    "default": "theory",
+    "nargs": null,
+    "required": false,
+    "type": null
+   }
+  },
+  "reference": {
+   "benchmark": {
+    "action": "Store",
+    "choices": [
+     "B2_sun",
+     "B3_earth",
+     "B4_xsec"
+    ],
+    "default": null,
+    "nargs": null,
+    "type": null
+   }
+  },
+  "scan": {
+   "--dm2_max": {
+    "action": "Store",
+    "choices": null,
+    "default": 10.0,
+    "nargs": null,
+    "required": false,
+    "type": "float"
+   },
+   "--dm2_min": {
+    "action": "Store",
+    "choices": null,
+    "default": 4.0,
+    "nargs": null,
+    "required": false,
+    "type": "float"
+   },
+   "--dm2_step": {
+    "action": "Store",
+    "choices": null,
+    "default": 0.2,
+    "nargs": null,
+    "required": false,
+    "type": "float"
+   },
+   "--site": {
+    "action": "Store",
+    "choices": null,
+    "default": "Kamioka",
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--solar_model": {
+    "action": "Store",
+    "choices": null,
+    "default": "b16_gs98",
+    "nargs": null,
+    "required": false,
+    "type": null
+   }
+  },
+  "status": {},
+  "validate": {
+   "--benchmark": {
+    "action": "Store",
+    "choices": null,
+    "default": null,
+    "nargs": null,
+    "required": false,
+    "type": null
+   },
+   "--extra": {
+    "action": "Store",
+    "choices": null,
+    "default": [],
+    "nargs": "*",
+    "required": false,
+    "type": null
+   },
+   "paths": {
+    "action": "Store",
+    "choices": null,
+    "default": null,
+    "nargs": "*",
+    "type": null
+   }
+  }
+ },
+ "python": {
+  "snufish": {
+   "NightUnavailableError": {
+    "bases": [
+     "RuntimeError"
+    ],
+    "kind": "exception"
+   },
+   "Rate": {
+    "fields": [
+     [
+      "day",
+      "float",
+      null
+     ],
+     [
+      "night",
+      "float",
+      null
+     ],
+     [
+      "annual",
+      "float",
+      null
+     ],
+     [
+      "adn",
+      "float",
+      null
+     ],
+     [
+      "no_oscillation",
+      "float",
+      null
+     ],
+     [
+      "per_component",
+      "mappingproxy",
+      null
+     ],
+     [
+      "setup",
+      "Setup",
+      null
+     ],
+     [
+      "params",
+      "mappingproxy",
+      null
+     ],
+     [
+      "unit",
+      "str",
+      "per kt-yr"
+     ]
+    ],
+    "frozen": true,
+    "kind": "dataclass",
+    "methods": {
+     "to_dict": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "Spectrum": {
+    "fields": [
+     [
+      "edges",
+      "ndarray",
+      null
+     ],
+     [
+      "day",
+      "ndarray",
+      null
+     ],
+     [
+      "night",
+      "ndarray",
+      null
+     ],
+     [
+      "annual",
+      "ndarray",
+      null
+     ],
+     [
+      "observable",
+      "str",
+      null
+     ],
+     [
+      "per_component",
+      "mappingproxy",
+      null
+     ],
+     [
+      "setup",
+      "Setup",
+      null
+     ],
+     [
+      "params",
+      "mappingproxy",
+      null
+     ],
+     [
+      "unit",
+      "str",
+      "per kt-yr per bin"
+     ]
+    ],
+    "frozen": true,
+    "kind": "dataclass",
+    "methods": {
+     "centres": "property",
+     "per_mev": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "period",
+       "POSITIONAL_OR_KEYWORD",
+       "annual",
+       null
+      ]
+     ],
+     "to_dict": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "cross_section": {
+    "kind": "function",
+    "signature": [
+     [
+      "channel",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "energy",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "model",
+      "POSITIONAL_OR_KEYWORD",
+      "default",
+      null
+     ],
+     [
+      "es_model",
+      "KEYWORD_ONLY",
+      "bks",
+      null
+     ],
+     [
+      "flavour",
+      "KEYWORD_ONLY",
+      "nue",
+      null
+     ],
+     [
+      "t_min",
+      "KEYWORD_ONLY",
+      0.0,
+      null
+     ]
+    ]
+   },
+   "rate": {
+    "kind": "function",
+    "signature": [
+     [
+      "channel",
+      "POSITIONAL_OR_KEYWORD",
+      "es",
+      null
+     ],
+     [
+      "detector",
+      "POSITIONAL_OR_KEYWORD",
+      "water",
+      null
+     ],
+     [
+      "parameter_set",
+      "KEYWORD_ONLY",
+      "nufit61_global",
+      null
+     ],
+     [
+      "params",
+      "KEYWORD_ONLY",
+      null,
+      null
+     ],
+     [
+      "night",
+      "KEYWORD_ONLY",
+      true,
+      null
+     ],
+     [
+      "probabilities",
+      "KEYWORD_ONLY",
+      null,
+      null
+     ],
+     [
+      "setup",
+      "VAR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   },
+   "spectrum": {
+    "kind": "function",
+    "signature": [
+     [
+      "channel",
+      "POSITIONAL_OR_KEYWORD",
+      "es",
+      null
+     ],
+     [
+      "detector",
+      "POSITIONAL_OR_KEYWORD",
+      "water",
+      null
+     ],
+     [
+      "parameter_set",
+      "KEYWORD_ONLY",
+      "nufit61_global",
+      null
+     ],
+     [
+      "params",
+      "KEYWORD_ONLY",
+      null,
+      null
+     ],
+     [
+      "night",
+      "KEYWORD_ONLY",
+      true,
+      null
+     ],
+     [
+      "probabilities",
+      "KEYWORD_ONLY",
+      null,
+      null
+     ],
+     [
+      "setup",
+      "VAR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  "snufish.api": {
+   "NightUnavailableError": {
+    "bases": [
+     "RuntimeError"
+    ],
+    "kind": "exception"
+   },
+   "Rate": {
+    "fields": [
+     [
+      "day",
+      "float",
+      null
+     ],
+     [
+      "night",
+      "float",
+      null
+     ],
+     [
+      "annual",
+      "float",
+      null
+     ],
+     [
+      "adn",
+      "float",
+      null
+     ],
+     [
+      "no_oscillation",
+      "float",
+      null
+     ],
+     [
+      "per_component",
+      "mappingproxy",
+      null
+     ],
+     [
+      "setup",
+      "Setup",
+      null
+     ],
+     [
+      "params",
+      "mappingproxy",
+      null
+     ],
+     [
+      "unit",
+      "str",
+      "per kt-yr"
+     ]
+    ],
+    "frozen": true,
+    "kind": "dataclass",
+    "methods": {
+     "to_dict": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "Spectrum": {
+    "fields": [
+     [
+      "edges",
+      "ndarray",
+      null
+     ],
+     [
+      "day",
+      "ndarray",
+      null
+     ],
+     [
+      "night",
+      "ndarray",
+      null
+     ],
+     [
+      "annual",
+      "ndarray",
+      null
+     ],
+     [
+      "observable",
+      "str",
+      null
+     ],
+     [
+      "per_component",
+      "mappingproxy",
+      null
+     ],
+     [
+      "setup",
+      "Setup",
+      null
+     ],
+     [
+      "params",
+      "mappingproxy",
+      null
+     ],
+     [
+      "unit",
+      "str",
+      "per kt-yr per bin"
+     ]
+    ],
+    "frozen": true,
+    "kind": "dataclass",
+    "methods": {
+     "centres": "property",
+     "per_mev": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "period",
+       "POSITIONAL_OR_KEYWORD",
+       "annual",
+       null
+      ]
+     ],
+     "to_dict": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "cross_section": {
+    "kind": "function",
+    "signature": [
+     [
+      "channel",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "energy",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "model",
+      "POSITIONAL_OR_KEYWORD",
+      "default",
+      null
+     ],
+     [
+      "es_model",
+      "KEYWORD_ONLY",
+      "bks",
+      null
+     ],
+     [
+      "flavour",
+      "KEYWORD_ONLY",
+      "nue",
+      null
+     ],
+     [
+      "t_min",
+      "KEYWORD_ONLY",
+      0.0,
+      null
+     ]
+    ]
+   },
+   "inputs": {
+    "kind": "function",
+    "signature": []
+   },
+   "rate": {
+    "kind": "function",
+    "signature": [
+     [
+      "channel",
+      "POSITIONAL_OR_KEYWORD",
+      "es",
+      null
+     ],
+     [
+      "detector",
+      "POSITIONAL_OR_KEYWORD",
+      "water",
+      null
+     ],
+     [
+      "parameter_set",
+      "KEYWORD_ONLY",
+      "nufit61_global",
+      null
+     ],
+     [
+      "params",
+      "KEYWORD_ONLY",
+      null,
+      null
+     ],
+     [
+      "night",
+      "KEYWORD_ONLY",
+      true,
+      null
+     ],
+     [
+      "probabilities",
+      "KEYWORD_ONLY",
+      null,
+      null
+     ],
+     [
+      "setup",
+      "VAR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   },
+   "spectrum": {
+    "kind": "function",
+    "signature": [
+     [
+      "channel",
+      "POSITIONAL_OR_KEYWORD",
+      "es",
+      null
+     ],
+     [
+      "detector",
+      "POSITIONAL_OR_KEYWORD",
+      "water",
+      null
+     ],
+     [
+      "parameter_set",
+      "KEYWORD_ONLY",
+      "nufit61_global",
+      null
+     ],
+     [
+      "params",
+      "KEYWORD_ONLY",
+      null,
+      null
+     ],
+     [
+      "night",
+      "KEYWORD_ONLY",
+      true,
+      null
+     ],
+     [
+      "probabilities",
+      "KEYWORD_ONLY",
+      null,
+      null
+     ],
+     [
+      "setup",
+      "VAR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  "snufish.contribution": {
+   "find_contributions": {
+    "kind": "function",
+    "signature": [
+     [
+      "benchmark",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "roots",
+      "POSITIONAL_OR_KEYWORD",
+      [],
+      null
+     ]
+    ]
+   },
+   "load_contribution": {
+    "kind": "function",
+    "signature": [
+     [
+      "path",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   },
+   "load_response": {
+    "kind": "function",
+    "signature": [
+     [
+      "path",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   },
+   "validate": {
+    "kind": "function",
+    "signature": [
+     [
+      "contribution",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "spec",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   },
+   "write_contribution": {
+    "kind": "function",
+    "signature": [
+     [
+      "path",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "meta",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "records",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "spec",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  "snufish.engine": {
+   "ES_MODELS": {
+    "kind": "constant",
+    "value": [
+     "bks",
+     "tree",
+     "snowglobes"
+    ]
+   },
+   "Inputs": {
+    "init": [
+     [
+      "data",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ],
+    "kind": "class",
+    "methods": {
+     "flux": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "solar_model",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "component",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "b8_flux",
+       "POSITIONAL_OR_KEYWORD",
+       "model",
+       null
+      ]
+     ],
+     "load": [
+      [
+       "cls",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "path",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ],
+     "xsec_models": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "channel",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "PARAMETERS": {
+    "kind": "constant",
+    "value": [
+     "sin2_theta12",
+     "sin2_theta13",
+     "sin2_theta23",
+     "delta_cp_deg",
+     "dm2_21_eV2",
+     "dm2_31_eV2"
+    ]
+   },
+   "PERIODS": {
+    "kind": "constant",
+    "value": [
+     "day",
+     "night",
+     "annual"
+    ]
+   },
+   "QUANTITY_NAMES": {
+    "kind": "constant",
+    "value": [
+     "rate",
+     "adn",
+     "ratio"
+    ]
+   },
+   "STATUSES": {
+    "kind": "constant",
+    "value": [
+     "current",
+     "legacy",
+     "approximation",
+     "reproduction"
+    ]
+   },
+   "Setup": {
+    "fields": [
+     [
+      "solar_model",
+      "str",
+      "b23_mb22m"
+     ],
+     [
+      "components",
+      "tuple",
+      [
+       "B8"
+      ]
+     ],
+     [
+      "b8_flux",
+      "str",
+      "model"
+     ],
+     [
+      "earth_model",
+      "str",
+      "prem_crust1"
+     ],
+     [
+      "site",
+      "str",
+      "Kamioka"
+     ],
+     [
+      "detector",
+      "str",
+      "water"
+     ],
+     [
+      "channel",
+      "str",
+      "es"
+     ],
+     [
+      "xsec_model",
+      "str",
+      "default"
+     ],
+     [
+      "es_model",
+      "str",
+      "bks"
+     ],
+     [
+      "period",
+      "str",
+      "day"
+     ],
+     [
+      "night_fraction",
+      "float",
+      0.5
+     ],
+     [
+      "nu_threshold",
+      "float",
+      0.0
+     ],
+     [
+      "threshold",
+      "float",
+      0.0
+     ],
+     [
+      "resolution_a",
+      "float",
+      0.0
+     ],
+     [
+      "resolution_b",
+      "float",
+      0.0
+     ],
+     [
+      "efficiency",
+      "float",
+      1.0
+     ],
+     [
+      "efficiency_e50",
+      "float",
+      0.0
+     ],
+     [
+      "efficiency_width",
+      "float",
+      0.5
+     ],
+     [
+      "resolution_poly",
+      "tuple",
+      []
+     ],
+     [
+      "resolution_energy",
+      "str",
+      "total"
+     ],
+     [
+      "energy_scale",
+      "float",
+      1.0
+     ],
+     [
+      "resolution_scale",
+      "float",
+      1.0
+     ],
+     [
+      "efficiency_table",
+      "Table",
+      null
+     ],
+     [
+      "smearing_table",
+      "Table",
+      null
+     ],
+     [
+      "energy_scale_error",
+      "float",
+      0.0
+     ],
+     [
+      "resolution_error",
+      "float",
+      0.0
+     ],
+     [
+      "normalisation_error",
+      "float",
+      0.0
+     ],
+     [
+      "exposure",
+      "float",
+      null
+     ],
+     [
+      "profile_model",
+      "str",
+      null
+     ],
+     [
+      "orbit",
+      "bool",
+      false
+     ]
+    ],
+    "frozen": true,
+    "kind": "dataclass",
+    "methods": {
+     "replace": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "changes",
+       "VAR_KEYWORD",
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "Table": {
+    "fields": [
+     [
+      "id",
+      "str",
+      null
+     ],
+     [
+      "x",
+      "tuple",
+      null
+     ],
+     [
+      "y",
+      "tuple",
+      null
+     ],
+     [
+      "matrix",
+      "tuple",
+      []
+     ],
+     [
+      "true_axis",
+      "str",
+      "observed"
+     ],
+     [
+      "flavours",
+      "tuple",
+      []
+     ]
+    ],
+    "frozen": true,
+    "kind": "dataclass",
+    "methods": {}
+   },
+   "TableProbabilities": {
+    "init": [
+     [
+      "directory",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "reference_s13",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ],
+    "kind": "class",
+    "methods": {
+     "day": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "osc",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "solar_model",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "component",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "energies",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ],
+     "night": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "osc",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "earth_model",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "site",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "budget": {
+    "kind": "function",
+    "signature": [
+     [
+      "inputs",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "probabilities",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "setup",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "params",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "quantity",
+      "POSITIONAL_OR_KEYWORD",
+      "rate",
+      null
+     ],
+     [
+      "n",
+      "POSITIONAL_OR_KEYWORD",
+      400,
+      null
+     ],
+     [
+      "seed",
+      "POSITIONAL_OR_KEYWORD",
+      1,
+      null
+     ],
+     [
+      "ranges",
+      "POSITIONAL_OR_KEYWORD",
+      [
+       "solar_model",
+       "earth_model",
+       "xsec_model",
+       "es_model"
+      ],
+      null
+     ],
+     [
+      "solar_range",
+      "POSITIONAL_OR_KEYWORD",
+      "full",
+      null
+     ],
+     [
+      "legacy",
+      "POSITIONAL_OR_KEYWORD",
+      false,
+      null
+     ]
+    ]
+   },
+   "check": {
+    "kind": "function",
+    "signature": [
+     [
+      "inputs",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "setup",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "quantity",
+      "POSITIONAL_OR_KEYWORD",
+      "rate",
+      null
+     ]
+    ]
+   },
+   "combine": {
+    "kind": "function",
+    "signature": [
+     [
+      "per_component",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "components",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "multipliers",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   },
+   "component_spectra": {
+    "kind": "function",
+    "signature": [
+     [
+      "inputs",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "probabilities",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "setup",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "osc",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "night",
+      "POSITIONAL_OR_KEYWORD",
+      true,
+      null
+     ]
+    ]
+   },
+   "component_totals": {
+    "kind": "function",
+    "signature": [
+     [
+      "inputs",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "probabilities",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "setup",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "osc",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "night",
+      "POSITIONAL_OR_KEYWORD",
+      true,
+      null
+     ]
+    ]
+   },
+   "cross_section": {
+    "kind": "function",
+    "signature": [
+     [
+      "inputs",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "channel",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "energy",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "xsec_model",
+      "POSITIONAL_OR_KEYWORD",
+      "default",
+      null
+     ],
+     [
+      "es_model",
+      "POSITIONAL_OR_KEYWORD",
+      "bks",
+      null
+     ],
+     [
+      "flavour",
+      "POSITIONAL_OR_KEYWORD",
+      "nue",
+      null
+     ],
+     [
+      "t_min",
+      "POSITIONAL_OR_KEYWORD",
+      0.0,
+      null
+     ]
+    ]
+   },
+   "flux_summary": {
+    "kind": "function",
+    "signature": [
+     [
+      "inputs",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "probabilities",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "setup",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "osc",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   },
+   "oscillation": {
+    "kind": "function",
+    "signature": [
+     [
+      "params",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   },
+   "parameters": {
+    "kind": "function",
+    "signature": [
+     [
+      "inputs",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "set_name",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "custom",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   },
+   "quantity_value": {
+    "kind": "function",
+    "signature": [
+     [
+      "quantity",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "period",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "day",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "night",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "ref",
+      "POSITIONAL_OR_KEYWORD",
+      NaN,
+      null
+     ],
+     [
+      "night_fraction",
+      "POSITIONAL_OR_KEYWORD",
+      0.5,
+      null
+     ]
+    ]
+   },
+   "spectra": {
+    "kind": "function",
+    "signature": [
+     [
+      "inputs",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "probabilities",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "setup",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "params",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "n",
+      "POSITIONAL_OR_KEYWORD",
+      400,
+      null
+     ],
+     [
+      "seed",
+      "POSITIONAL_OR_KEYWORD",
+      1,
+      null
+     ],
+     [
+      "night",
+      "POSITIONAL_OR_KEYWORD",
+      true,
+      null
+     ]
+    ]
+   },
+   "statistical_sigma": {
+    "kind": "function",
+    "signature": [
+     [
+      "quantity",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "period",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "day",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "night",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "exposure",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "ref",
+      "POSITIONAL_OR_KEYWORD",
+      NaN,
+      null
+     ],
+     [
+      "night_fraction",
+      "POSITIONAL_OR_KEYWORD",
+      0.5,
+      null
+     ]
+    ]
+   },
+   "totals": {
+    "kind": "function",
+    "signature": [
+     [
+      "rates",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  "snufish.export": {
+   "ExactProbabilities": {
+    "init": [
+     [
+      "night_mode",
+      "POSITIONAL_OR_KEYWORD",
+      "b3",
+      null
+     ],
+     [
+      "depth_km",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "latitude_deg",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "nadir_bins",
+      "POSITIONAL_OR_KEYWORD",
+      160,
+      null
+     ],
+     [
+      "split_km",
+      "POSITIONAL_OR_KEYWORD",
+      50.0,
+      null
+     ]
+    ],
+    "kind": "class",
+    "methods": {
+     "day": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "osc",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "solar_model",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "component",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "energies",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ],
+     "night": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "osc",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "earth_model",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "site",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "collect_inputs": {
+    "kind": "function",
+    "signature": []
+   }
+  },
+  "snufish.spec": {
+   "Spec": {
+    "fields": [
+     [
+      "id",
+      "str",
+      null
+     ],
+     [
+      "version",
+      "str",
+      null
+     ],
+     [
+      "data",
+      "dict",
+      null
+     ],
+     [
+      "path",
+      "Path",
+      null
+     ]
+    ],
+    "frozen": false,
+    "kind": "dataclass",
+    "methods": {
+     "accepts": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "version",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ],
+     "axis": [
+      [
+       "self",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "name",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ],
+      [
+       "grid",
+       "POSITIONAL_OR_KEYWORD",
+       null,
+       null
+      ]
+     ],
+     "compatible": "property",
+     "grid_names": "property",
+     "grids": "property",
+     "quantities": "property",
+     "variants": "property"
+    }
+   },
+   "available_benchmarks": {
+    "kind": "function",
+    "signature": [
+     [
+      "root",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   },
+   "load_spec": {
+    "kind": "function",
+    "signature": [
+     [
+      "benchmark",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ],
+     [
+      "root",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   },
+   "pmns": {
+    "kind": "function",
+    "signature": [
+     [
+      "osc",
+      "POSITIONAL_OR_KEYWORD",
+      null,
+      null
+     ]
+    ]
+   }
+  }
+ },
+ "web": {
+  "flags": {
+   "components": "components",
+   "orbit": "orbit"
+  },
+  "keys": {
+   "channel": "channel",
+   "check": "check",
+   "detector": "target",
+   "earth": "earth",
+   "eff": "eff",
+   "eff-e50": "e50",
+   "eff-model": "efficiency",
+   "eff-width": "width",
+   "mass": "mass",
+   "preset": "preset",
+   "res-a": "a",
+   "res-b": "b",
+   "res-model": "resolution",
+   "set": "set",
+   "site": "site",
+   "solar": "solar",
+   "threshold": "threshold",
+   "unc-norm": "dnorm",
+   "unc-res": "dres",
+   "unc-scale": "dscale",
+   "unit": "unit",
+   "xsec": "xsec",
+   "years": "years"
+  },
+  "presets": [
+   "thumb",
+   "borexino",
+   "juno",
+   "sno",
+   "sno_salt",
+   "dune",
+   "hyperk",
+   "sk4"
+  ],
+  "radios": {
+   "b8": "b8",
+   "es": "es",
+   "period": "period",
+   "quantity": "q"
+  },
+  "templates": [
+   "thumb",
+   "bx_pp",
+   "bx_be7",
+   "bx_pep",
+   "bx_ratio_pp",
+   "bx_ratio_pep",
+   "bx_ratio_Be7",
+   "bx_b8",
+   "juno_48_0",
+   "juno_48_2",
+   "juno_75_0",
+   "juno_75_2",
+   "juno_adn_2_16",
+   "juno_adn_5_16",
+   "juno_adn_3_5",
+   "juno_adn_2_3",
+   "juno_adn_75",
+   "sk_events",
+   "sk_flux",
+   "sk_adn4",
+   "sk1_61",
+   "sk1_75",
+   "sk1_48",
+   "sno_cc_nc",
+   "sno_es_nc",
+   "dune_cc",
+   "dune_es",
+   "dune_hep",
+   "dune_adn",
+   "dune_hnb",
+   "dune_isw",
+   "dune_isw_adn_7",
+   "dune_isw_adn_5"
+  ]
+ }
+}

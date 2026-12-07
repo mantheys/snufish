@@ -207,8 +207,8 @@ All in `build/data/`, one row per series with arrays in the cells.
 | Frame | Columns |
 |---|---|
 | `B2_Fluxes` | Model, Family, Composition, Component, Flux, RelativeFlux, RelativeFluxError |
-| `B1_Profiles` | Model, Family, Composition, Radius, LogNe |
-| `B1_Production` | Model, Family, Composition, Component, Radius, Density |
+| `B2_Profiles` | Model, Family, Composition, Radius, LogNe |
+| `B2_Production` | Model, Family, Composition, Component, Radius, Density |
 | `B2_Energy` | Tool, Version, Label, Variant, Quantity, RadiusBin, Energy, Fraction |
 | `B2_Average` | Tool, Version, Label, Variant, Component, Energy, F1, F2, F3, PeeDay |
 | `B3_Energy` | Tool, Version, Label, Variant, Quantity, Nadir, Energy, Probability, Regeneration |
@@ -221,6 +221,8 @@ All in `build/data/`, one row per series with arrays in the cells.
 | `B5_Totals` | SolarModel, Tool, Version, Label, Variant, Model, Detector, Channel, Component, Total, Above5, Coverage |
 | `B5_DayNight` | SolarModel, Tool, Version, Label, Variant, Model, Detector, Channel, Component, EarthModel, EarthTool, Site, Day, Night, Annual, ADN, DayAbove5, NightAbove5, AnnualAbove5, ADNAbove5 |
 | `B5_Chain` | Tool, Version, Variant, SolarModel, Detector, Channel, Component, Threshold, Case, Rate, Folded, Coverage, Ratio |
+| `B5_Observed` | SolarModel, Detector, Channel, Preset, Component, Threshold, Interactions, Observed, AboveThreshold, TrueAboveThreshold, EnergyLow, EnergyHigh, Energy, Rate, Above |
+| `B5_ObservedChain` | Tool, Version, Variant, SolarModel, Response, CrossSection, Case, Detector, Channel, Component, Threshold, Rate, Folded, Ratio, PresetThreshold, RateAbove, FoldedAbove, RatioAbove |
 | `Scan_DM21` | EarthModel, Site, SolarModel, Observable, DM21, Value |
 | `Scan_Sets` | Set, Label, Kind, EarthModel, Site, DM21, adn_es, adn_pee, pee_10, slope_10, upturn, chi2_quadratic |
 | `Budget` | Quantity, Label, Set, SolarModel, Flux, Central, Source, Kind, Sigma, Relative, Low, High |

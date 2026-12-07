@@ -3,9 +3,10 @@ import * as engine from "./engine.js";
 import { DATA, loadTable } from "./load.js";
 import { ADN, budgetPlot, distributionPlot, math, officialPlot, plain, spectrumPlot, themeIcon } from "./plots.js";
 import { forStep, render as renderSources } from "./sources.js";
-import { CHECK_BASE, CHECKS, DAYS, NOMINAL_XSEC, PAPER_SETS, PRESETS as EXPERIMENTS, RESULTS, UNITS, publishedResolution,
+import { CHECK_BASE, CHECKS, DAYS, NOMINAL_XSEC, PAPER_SETS, RESULTS, UNITS, publishedResolution,
          reproduced } from "./checks.js";
 import { officialFigure } from "./official.js";
+import { FLAGS, KEYS, ORDER, PRESETS, RADIOS } from "./share.js";
 
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/"; // a hosted build carries its own copy (build.py)
 // the budget at once with FIRST_DRAWS, then refined to N_DRAWS in a worker (budget-worker.js): a sampled sigma
@@ -40,15 +41,7 @@ const KINDS = { reactor: "Reactor", solar: "Solar", global: "Global fits", paper
 const ES = { bks: "Radiative corrections (BKS)", tree: "Tree level", snowglobes: "SNOwGLoBES (Marciano & Parsa)" };
 // reference/status.yaml, via engine.status: what is the state of the art, what is legacy, what is an approximation
 const STATUS_LABEL = { current: "state of the art", legacy: "legacy", approximation: "approximation", reproduction: "as used in a paper" };
-const ORDER = ["pp", "pep", "hep", "Be7", "B8", "N13", "O15", "F17"];
 const THUMB_GRAMS = 20; // a thumb, as water: an order of magnitude
-const PRESETS = {
-  // the opening example: a thumb held up to the Sun, every solar neutrino, ES on its electrons, a perfect detector
-  thumb: { detector: "water", channel: "es", site: "SURF", threshold: 0, "res-model": "quadrature", "res-a": 0, "res-b": 0,
-           "eff-model": "parametric", eff: 100, "eff-e50": 0, mass: "", years: "", "unc-scale": 0, "unc-res": 0, "unc-norm": 0,
-           components: ORDER, quantity: "rate", period: "annual", unit: "g" },
-  ...EXPERIMENTS,
-};
 // the thumb's other steps: state-of-the-art inputs, the oscillation parameters from solar data alone (the Sun's own
 // neutrinos), and the real Earth–Sun distance
 const THUMB_INPUTS = { set: "solar_global_2024", solar: "b23_mb22m", earth: "prem_crust1", b8: "model", es: "bks", orbit: true };
@@ -322,19 +315,15 @@ function sync() {
 
 // ------------------------------------------------------------------ URL state
 
-const KEYS = { set: "set", solar: "solar", site: "site", earth: "earth", detector: "target", channel: "channel",
-               xsec: "xsec", preset: "preset", threshold: "threshold", "res-model": "resolution", "res-a": "a", "res-b": "b",
-               eff: "eff", "eff-e50": "e50", "eff-width": "width", mass: "mass", years: "years", "unc-scale": "dscale",
-               "unc-res": "dres", "unc-norm": "dnorm", "eff-model": "efficiency", unit: "unit", check: "check" };
-const RADIOS = { b8: "b8", es: "es", quantity: "q", period: "period" };
+// the share-link keys (KEYS, RADIOS, FLAGS) are in share.js
 
 function saveHash() {
   if (HOSTED) return;
   const p = new URLSearchParams();
   for (const [id, key] of Object.entries(KEYS)) if ($(id).value) p.set(key, $(id).value);
   for (const [name, key] of Object.entries(RADIOS)) p.set(key, radio(name));
-  p.set("components", readSetup().components.join(","));
-  if ($("orbit").checked) p.set("orbit", "1");
+  p.set(FLAGS.components, readSetup().components.join(","));
+  if ($("orbit").checked) p.set(FLAGS.orbit, "1");
   history.replaceState(null, "", `#${p}`);
 }
 
@@ -347,9 +336,9 @@ function loadHash() {
   if (p.has("channel")) { $("channel").value = p.get("channel"); sync(); }
   for (const [id, key] of Object.entries(KEYS)) if (p.has(key) && id !== "detector" && id !== "channel") $(id).value = p.get(key);
   for (const [name, key] of Object.entries(RADIOS)) if (p.has(key)) setRadio(name, p.get(key));
-  $("orbit").checked = p.get("orbit") === "1";
-  if (p.has("components")) {
-    const chosen = p.get("components").split(",");
+  $("orbit").checked = p.get(FLAGS.orbit) === "1";
+  if (p.has(FLAGS.components)) {
+    const chosen = p.get(FLAGS.components).split(",");
     document.querySelectorAll('input[name="components"]').forEach((x) => { x.checked = chosen.includes(x.value); });
   }
   if (p.get("check")) applyCheck(p.get("check")); // a published check sets everything (and its energy window)
