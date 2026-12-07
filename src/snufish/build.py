@@ -28,7 +28,7 @@ def _series_rows(df, keys, x, values, base):
     return rows
 
 
-def _build_b3(contributions, spec):
+def _build_b3(contributions, spec, out_dir=None):
     from .exposure import cell_weights
 
     vacuum = dict(zip(("P1e", "P2e", "P3e"), np.abs(pmns(spec["oscillation"])[0]) ** 2))
@@ -76,7 +76,7 @@ def _build_b3(contributions, spec):
     }
 
 
-def _build_b2(contributions, spec):
+def _build_b2(contributions, spec, out_dir=None):
     from .solar import production_weights
 
     vacuum = np.abs(pmns(spec["oscillation"])[0]) ** 2
@@ -103,7 +103,7 @@ def _build_b2(contributions, spec):
     return {"B2_Energy": pd.DataFrame(by_energy), "B2_Average": pd.DataFrame(averages)}
 
 
-def _build_b4(contributions, spec):
+def _build_b4(contributions, spec, out_dir=None):
     rows = []
     for contribution in contributions:
         meta = contribution.meta
@@ -116,11 +116,13 @@ def _build_b4(contributions, spec):
     return {"B4_Sigma": pd.DataFrame(rows)}
 
 
-def _build_b5(contributions, spec):
+def _build_b5(contributions, spec, out_dir=None):
     """Part 1: full-chain tool totals next to SNUfish's folding of the same inputs
     with that tool's B4 cross sections (same solar model). Part 2: observed rates
-    next to SNUfish's folding through the same response (B5_ObservedChain)."""
-    totals_path = build_dir() / "B5_Totals.parquet"
+    next to SNUfish's folding through the same response (B5_ObservedChain). The
+    folded inputs (B5_Totals, B5_Observed, B2_Average) are read from ``out_dir``."""
+    out_dir = Path(out_dir) if out_dir else build_dir()
+    totals_path = out_dir / "B5_Totals.parquet"
     folded = pd.read_parquet(totals_path) if totals_path.exists() else None
     rows = []
     for contribution in contributions:
@@ -142,7 +144,7 @@ def _build_b5(contributions, spec):
             row["Ratio"] = row["Rate"] / row["Folded"] if row["Folded"] else np.nan
             rows.append(row)
     frames = {"B5_Chain": pd.DataFrame(rows)}
-    observed = _observed_chain(contributions, spec)
+    observed = _observed_chain(contributions, spec, out_dir)
     if not observed.empty:
         frames["B5_ObservedChain"] = observed
     return frames
@@ -319,12 +321,14 @@ def response_tables(table, detector, channel):
                 resolution_a=0.0, resolution_b=0.0, resolution_poly=(), efficiency=1.0, efficiency_e50=0.0)
 
 
-def _observed_chain(contributions, spec):
+def _observed_chain(contributions, spec, out_dir=None):
     """Contributions' observed rates (grid observed) next to SNUfish's folding of the same solar model through the
-    same response: the spec's, or the contribution's own (response.parquet)."""
+    same response: the spec's, or the contribution's own (response.parquet). Reads B5_Observed and B2_Average from
+    ``out_dir`` (default build_dir())."""
     from .contribution import load_response
 
-    path = build_dir() / "B5_Observed.parquet"
+    out_dir = Path(out_dir) if out_dir else build_dir()
+    path = out_dir / "B5_Observed.parquet"
     reference = pd.read_parquet(path) if path.exists() else None
     rows, folds = [], {}
     for contribution in contributions:
@@ -351,7 +355,7 @@ def _observed_chain(contributions, spec):
             else:  # folded here: the contribution's own response or cross section (all components at once)
                 key = (contribution.path, model, detector, channel)
                 if key not in folds:
-                    averages = pd.read_parquet(build_dir() / "B2_Average.parquet")
+                    averages = pd.read_parquet(out_dir / "B2_Average.parquet")
                     inputs = _engine_inputs()
                     response = None if own is None else response_tables(own, detector, channel)
                     setup = observed_setup(spec, inputs, model, detector, channel, response, xsec)
@@ -664,7 +668,7 @@ def build(benchmark, extra_roots=(), out_dir=None, strict=True, echo=print):
 
     out_dir = Path(out_dir) if out_dir else build_dir()
     out_dir.mkdir(parents=True, exist_ok=True)
-    frames = BUILDERS[benchmark](good, spec)
+    frames = BUILDERS[benchmark](good, spec, out_dir)
     for name, frame in frames.items():
         _write_frame(frame, out_dir / f"{name}.parquet")
         echo(f"wrote   {out_dir / name}.parquet ({len(frame)} rows)")
