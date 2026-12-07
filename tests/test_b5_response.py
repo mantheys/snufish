@@ -286,3 +286,20 @@ def test_the_folding_takes_the_stated_cross_section(tmp_path):
     spec_fold = build.above(build.observed_spectra(SPEC, inputs, provider, setup.replace(
         xsec_model="ar40_marley2_bhattacharya2009"))[1]["B8"])
     assert abs(expected[500] / spec_fold[500] - 1) > 0.01   # the two tables differ by more than the test resolves
+
+
+def test_observed_chain_reads_the_out_dir(tmp_path, monkeypatch):
+    # `snufish build --out X`: B5 must read X/B2_Average.parquet, not build_dir()'s (which may be absent or stale)
+    energies = np.linspace(0.1, 20.0, 200)
+    averages = pd.DataFrame([dict(Tool="snufish-reference", Variant="b16_gs98", Component=component, Energy=energies,
+                                  F1=np.full_like(energies, 0.3), F2=np.full_like(energies, 0.6),
+                                  F3=np.full_like(energies, 0.1), PeeDay=np.full_like(energies, 0.33))
+                             for component in SPEC["fluxes"]])
+    out = tmp_path / "out"
+    out.mkdir()
+    build._write_frame(averages, out / "B2_Average.parquet")
+    monkeypatch.setattr(build, "build_dir", lambda *_: tmp_path / "no_such_build_dir")
+    contribution = _observed_contribution(tmp_path, np.linspace(100.0, 0.0, 2001), _gaussian_response(), "own")
+    frames = build._build_b5([contribution], SPEC, out)
+    row = frames["B5_ObservedChain"].iloc[0]
+    assert row.Response == "own" and row.FoldedAbove > 0 and np.isfinite(row.RatioAbove)
