@@ -194,7 +194,8 @@ def cmd_export_xsec(args):
     return 0
 
 
-def main(argv=None):
+def _parser():
+    """The command line: its subcommands, options and defaults are public (docs/api.md; tests/test_public_api.py)."""
     parser = argparse.ArgumentParser(prog="snufish", description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -275,8 +276,11 @@ def main(argv=None):
     p.add_argument("--path", default="theory", help="subdirectory (plotipus --path)")
     p.add_argument("--datafile", default="xs_comparison", help="file name without .pkl (plotipus --datafile)")
     p.set_defaults(func=cmd_export_xsec)
+    return parser
 
-    args = parser.parse_args(argv)
+
+def main(argv=None):
+    args = _parser().parse_args(argv)
     return args.func(args)
 
 

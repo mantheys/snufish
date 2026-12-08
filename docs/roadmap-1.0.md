@@ -310,7 +310,7 @@ is internal and may change in any release.
 | Contribution format | `data.parquet` columns, `meta.yaml` keys, `response.parquet` | — |
 | Build products | the frames in `build/data` and their columns (plotipus lists and outside scripts read them; a new column is minor, a renamed or removed one major) | the `earth3d` cache |
 | Python | `snufish`: `rate`, `spectrum`, `cross_section`, `Rate`, `Spectrum`, `NightUnavailableError`, `__version__` (and `snufish.api`, which adds `inputs`); `snufish.engine`: `Inputs`, `Setup` and its fields, `check`, `parameters`, `oscillation`, `component_totals`, `component_spectra`, `combine`, `totals`, `flux_summary`, `quantity_value`, `statistical_sigma`, `budget`, `spectra`, `cross_section`, `Table`, `TableProbabilities`, the constants `PARAMETERS`, `PERIODS`, `QUANTITY_NAMES`, `ES_MODELS`, `STATUSES`; `snufish.export`: `collect_inputs`, `ExactProbabilities`; `snufish.spec`: `load_spec`, `Spec`, `pmns`, `available_benchmarks`; `snufish.contribution`: `load_contribution`, `find_contributions`, `validate`, `write_contribution`, `load_response`; the reference entry points listed in `usage.md` | every name starting with `_`; `build`, `sections`, `pkl`, `scan` and `uncertainty` internals (their interface is the CLI); `crust`, `earth3d`, `plotipus_plugin`, `paths`; `engine.electron_smearing` |
-| Calculator | the share-link keys of the page (`set`, `solar`, `site`, `earth`, `target`, `channel`, `xsec`, `preset`, `threshold`, … as in `web/app.js` `KEYS` and `RADIOS`), the preset names (`thumb`, `borexino`, `juno`, `sno`, `sno_salt`, `dune`, `hyperk`, `sk4`) and the result-template ids, so links people have shared keep working | the page's code and layout, `inputs.json` |
+| Calculator | the share-link keys of the page (`set`, `solar`, `site`, `earth`, `target`, `channel`, `xsec`, `preset`, `threshold`, … as in `web/share.js` `KEYS`, `RADIOS` and `FLAGS`), the preset names (`thumb`, `borexino`, `juno`, `sno`, `sno_salt`, `dune`, `hyperk`, `sk4`) and the result-template ids, so links people have shared keep working | the page's code and layout, `inputs.json` |
 
 Preset *values* follow the physics rule of 1b: correcting a preset to a
 newer published response is a minor change with release notes; renaming or
@@ -323,13 +323,17 @@ Work:
   default (from the argparse parser, against a committed snapshot), the
   public names and their signatures (`inspect.signature`), the `Setup`
   fields and defaults, the frame columns of `build/data` against
-  `usage.md`'s table.
-- `web/test/engine.test.mjs`: the share-link keys, preset names and
-  template ids against a snapshot (the constants move from `app.js` to a
-  small exported module so the test can import them).
-- Fix what the review turns up. Already found: `usage.md` lists
-  `B1_Profiles` and `B1_Production` (the build writes `B2_Profiles`,
-  `B2_Production`) and omits `B5_Observed` and `B5_ObservedChain`.
+  `usage.md`'s table. Done: the snapshot is `tests/snapshots/public_api.json`,
+  written again with `SNUFISH_UPDATE_SNAPSHOTS=1`. Not in it: exit codes and
+  the reference entry points of `usage.md`.
+- The share-link keys, preset names and template ids against a snapshot.
+  Done: the constants moved from `app.js` to `web/share.js`; the check runs
+  in `tests/test_public_api.py` through node (as `test_b5_response.py` reads
+  `checks.js`), not in `web/test/engine.test.mjs`, and also holds the preset
+  menu of `rates.html` to `share.js`.
+- Fix what the review turns up. Done: `usage.md` listed `B1_Profiles` and
+  `B1_Production` (the build writes `B2_Profiles`, `B2_Production`) and
+  omitted `B5_Observed` and `B5_ObservedChain`.
 
 Rates and plots: none.
 
