@@ -269,6 +269,8 @@ class ExactProbabilities:
     ``split_km``: the continuous Earth regions cut into shells of at most this (scan.SPLIT_KM, as the app
     tables); None: NuFast-Earth's mean density per region crossing."""
 
+    solves_regions = True  # night() takes ``regions:FILE`` models (the Earth-density rows of engine.budget)
+
     def __init__(self, night_mode="b3", depth_km=None, latitude_deg=None, nadir_bins=160, split_km=SPLIT_KM):
         if night_mode not in ("b3", "solar"):
             raise ValueError("night_mode is 'b3' or 'solar'")

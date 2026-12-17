@@ -42,14 +42,17 @@ def available():
     return [m for m in SITE_MODELS if m == "prem_crust1" or grid]
 
 
-def regions(earth_model, site):
-    """B3-style regions (outer_radius_km, coefficients, ye), innermost first, of ``earth_model`` at ``site``."""
+def regions(earth_model, site, moho_shift_km=0.0):
+    """B3-style regions (outer_radius_km, coefficients, ye), innermost first, of ``earth_model`` at ``site``.
+    ``moho_shift_km``: the Moho that much deeper (negative: shallower), every crustal layer stretched in proportion
+    and PREM's lid continued up to it (the Moho-depth term of snufish.earth_density)."""
     if earth_model != "prem_crust1":
         raise KeyError(earth_model)
     spec = load_spec("B3_earth")
     radius = spec["earth"]["radius_km"]
     column = columns()[site]
-    moho = radius - column["moho_depth_km"]
+    stretch = (column["moho_depth_km"] + moho_shift_km) / column["moho_depth_km"]
+    moho = radius - column["moho_depth_km"] * stretch
     out = []
     for region in spec["earth_models"]["prem_full"]["regions"]:
         inner = out[-1]["outer_radius_km"] if out else 0.0
@@ -60,7 +63,7 @@ def regions(earth_model, site):
     shells = []
     for layer in column["layers"]:  # top down
         shells.append(dict(outer_radius_km=round(top, 6), coefficients=[layer["density"]], ye=CRUST_YE))
-        top -= layer["thickness_km"]
+        top -= layer["thickness_km"] * stretch
     return out + shells[::-1]
 
 
