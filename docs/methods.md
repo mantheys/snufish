@@ -307,6 +307,8 @@ order of the calculator's steps (B1 to B5):
 - **Detector** (B5): energy scale and resolution as half the difference of the
   quantity at ±1σ; the normalisation scales a rate (and cancels in A<sub>DN</sub>).
   Each is applied as one Gaussian draw per sample.
+- **Earth density near the detector** (B3, night quantities, exact solvers only):
+  see below. One row per term, each applied as one Gaussian draw per sample.
 
 **Model ranges**, reported as [min, max] over the state-of-the-art
 alternatives and never folded into a σ (the range depends on which models
@@ -327,6 +329,39 @@ measured bound-level B(GT) has a 1σ uncertainty in MARLEY's reaction file.
 one cross-section table per model and level with that level's B(GT) raised
 by 1σ; the quantity's uncertainty is the quadrature sum of the shifts it
 produces (levels independent).
+
+### Earth density near the detector
+
+The Earth *model* range compares published models; it does not vary a model
+within its own uncertainty. `snufish.earth_density` does, where it matters.
+A<sub>DN</sub> responds to ρY<sub>e</sub> along the last ~100 km of each chord,
+i.e. the crust and lithospheric mantle under the detector, and hardly to
+anything deeper: for ⁸B + hep CC on ⁴⁰Ar at SURF (`prem_crust1`, no
+threshold), +1 % in one 100-km shell moves A<sub>DN</sub> by +1.35 % (0–100 km),
+−0.23 % (100–200 km), −0.23 % (200–300 km), +0.06 % (300–400 km) and by at
+most 0.02 % per shell below 500 km; +1 % everywhere gives +1.02 %. Within the
+top 100 km: 0.21, 0.31, 0.43, 0.29 and 0.10 % for 0–10, 10–25, 25–50, 50–75
+and 75–100 km. This is why the Earth's total mass and moment of inertia,
+fixed by geodesy, barely constrain A<sub>DN</sub>: an ensemble of PREM variations
+with both held fixed has the same A<sub>DN</sub> spread as without
+(9.5 % against 9.7 % for 5 % perturbations of every layer); and why
+perturbing the two halves of a chord independently changes nothing (the end
+near the detector dominates).
+
+`reference/earth/near_detector_density.yaml` lists coherent changes of the
+radial model, each with its 1σ and source: the crust density (surface to the
+local Moho), the Moho depth (`prem_crust1` only; the crustal layers
+stretched in proportion), the lithospheric-mantle density (Moho to 200 km),
+Y<sub>e</sub> of the top 200 km and, to show that it does not matter, the
+density below 200 km. For each term the model at ±1σ is written as a
+`regions:` file (cut into 50 km shells, as every continuous model) and
+solved by NuFast-Earth; half the difference of the quantity is the term's σ,
+and the terms are independent. A site can override any term. The rows need
+a provider that solves `regions:` models (`ExactProbabilities`; the app
+tables do not) and a radial model with regions (`prem_crust1`, `prem_full`,
+`prem_four`). At SURF (CC, A<sub>DN</sub> = 4.00 %): crust ±2 % → 2.35 %,
+Moho ±4.8 km → 1.36 %, lid ±1.4 % → 0.20 %, Y<sub>e</sub> ±0.2 % → 0.17 %,
+below 200 km ±1 % → 0.13 %; 2.7 % in quadrature.
 
 ## Analyses
 

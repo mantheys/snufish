@@ -1,0 +1,69 @@
+# Uncertainty of the matter density near the detector, for the "Earth density" rows of the error budget
+# (snufish.earth_density, engine.budget). Read by the engine whenever the night enters the quantity and the
+# probability provider solves radial Earth models (export.ExactProbabilities).
+#
+# Why near the detector: A_DN responds to rho*Ye in the top ~100 km under the detector one to one (+1 % there:
+# +1.35 % on the CC A_DN at SURF, B16-GS98 8B + hep), to 100-400 km at the 0.2 % level, and below 500 km by
+# <= 0.02 % per 100-km shell (docs/methods.md, "Earth density uncertainty"). The integrated A_DN is set by the
+# crust and lithospheric mantle the neutrinos cross last; the deep Earth is listed to show that it does not
+# matter, and the total mass and moment of inertia do not constrain the near-detector density.
+#
+# Each term is one coherent change (fully correlated within the term, independent between terms): the quantity is
+# computed at +1 and -1 sigma, half the difference is the term's sigma, and the terms add in quadrature.
+# depth_km: [top, bottom] below the surface; "moho" is the site's Moho (CRUST1.0 cell for prem_crust1, 24.4 km for
+# PREM's own crust). kind: density (rho times 1 +- sigma), ye (Ye times 1 +- sigma) or moho (Moho depth +- sigma km,
+# the crustal layers stretched in proportion).
+#
+# Reviewed 2026-12-17. A site may override any term under `sites`.
+
+terms:
+  crust_density:
+    label: crust density
+    kind: density
+    depth_km: [0, moho]
+    sigma: 0.02
+    refs: [arXiv:1608.03802, arXiv:1907.12184]
+    note: >-
+      A coherent shift of the whole column near the detector. At SURF the crustal density maps of Roe 2017
+      (arXiv:1608.03802, the Fermilab-SURF line) give 2.76 (Crustal map), 2.721 and 2.720 g/cm^3 (two others): a
+      1.5 % spread; along the line the maps agree to about 1 % on average and single segments to about 4 %. 2 %
+      covers the spread at the site. The conservative alternative is the 5 % of V_P that Wipperfurth et al. 2020
+      (arXiv:1907.12184, geoneutrino reference crust) put on CRUST-family densities: 2.5x this row.
+  moho_depth:
+    label: Moho depth
+    kind: moho
+    sigma: 4.8
+    refs: ["Sjoeberg & Abrehdary 2021, J. Appl. Geod. 15, 143"]
+    note: >-
+      CRUST1.0 Moho depth against four global Moho models, mean standard error over land 4.8 +- 0.6 km (Sjoeberg &
+      Abrehdary 2021). Only for prem_crust1 (PREM's own Moho is a global average).
+  mantle_lid_density:
+    label: lithospheric mantle density
+    kind: density
+    depth_km: [moho, 200]
+    sigma: 0.014
+    refs: ["Sjoeberg & Abrehdary 2021, J. Appl. Geod. 15, 143"]
+    note: >-
+      Mean standard error of CRUST1.0's Moho density contrast over land, 48 kg/m^3, i.e. 1.4 % of 3.36 g/cm^3
+      (Sjoeberg & Abrehdary 2021); upper-mantle lateral density variations are of the same order.
+  shallow_ye:
+    label: Ye of crust and upper mantle
+    kind: ye
+    depth_km: [0, 200]
+    sigma: 0.002
+    refs: [arXiv:2208.00532]
+    note: >-
+      Ye (Z/A) of crust and mantle rock, 0.494-0.496 (PREM in the B3 spec: 0.494; mantle + crust 0.496 in
+      arXiv:2208.00532, Table 2): half the spread.
+  deep_density:
+    label: density below 200 km
+    kind: density
+    depth_km: [200, 6371]
+    sigma: 0.01
+    refs: [arXiv:2208.00532]
+    note: >-
+      Radial density of the deep layers from normal modes and the total mass and moment of inertia, about 1 %;
+      core Ye 0.466-0.471 (arXiv:2208.00532, Table 1) is of the same size. Contributes < 0.1 % to A_DN: listed so
+      that the budget shows it.
+
+sites: {}

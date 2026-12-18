@@ -973,6 +973,10 @@ def budget(inputs, probabilities, setup, params, quantity="rate", n=400, seed=1,
         z = rng.standard_normal(n)
         sampled(source, central + sigma * z)
         total = total + sigma * z
+    for source, sigma in earth_density_sigmas(inputs, probabilities, setup, params, quantity, central, night):
+        z = rng.standard_normal(n)
+        sampled(source, central + sigma * z)
+        total = total + sigma * z
     sampled("total sampled", total)
 
     for scope, kind in (("current", "model range"), ("all", "legacy spread"))[:2 if legacy else 1]:
@@ -1017,6 +1021,26 @@ def detector_sigmas(inputs, probabilities, setup, params, quantity, central, nig
     if setup.normalisation_error > 0 and quantity == "rate":
         out.append((f"detector normalisation (±{100 * setup.normalisation_error:g} %)",
                     abs(central) * setup.normalisation_error))
+    return out
+
+
+def earth_density_sigmas(inputs, probabilities, setup, params, quantity, central, night):
+    """[(source, sigma)] of the matter density near the detector (reference/earth/near_detector_density.yaml,
+    snufish.earth_density): the quantity with each term at +-1 sigma, half the difference. Only when the night
+    enters and the provider solves radial ``regions:`` models (``solves_regions``, as ExactProbabilities; the
+    app's tables do not), for a radial Earth model with regions (prem_crust1, prem_full, prem_four)."""
+    if not night or not getattr(probabilities, "solves_regions", False):
+        return []
+    from . import earth_density  # repository files and the B3 driver: not part of the web engine
+
+    def value(s):
+        per = component_totals(inputs, probabilities, s, oscillation(params), night)
+        return quantity_value(quantity, s.period, *combine(per, list(s.components)), night_fraction=s.night_fraction)
+
+    out = []
+    for label, text, models in earth_density.variants(setup.earth_model, setup.site):
+        up, down = (value(setup.replace(earth_model=m)) for m in models)
+        out.append((f"Earth density: {label} (±{text})", abs(up - down) / 2))
     return out
 
 

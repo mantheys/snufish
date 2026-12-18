@@ -102,8 +102,13 @@ def test_tables_reproduce_exact_solvers(inputs, set_name):
 def test_table_budget_matches_exact_budget():
     from snufish.uncertainty import budget
 
+    from snufish.export import ExactProbabilities
+
+    class Radial(ExactProbabilities):  # the exact solvers without the Earth-density rows, which the tables lack
+        solves_regions = False
+
     kwargs = dict(set_name="solar_global_2024", n=40, seed=5, quantities=["water_es_b8_t349", "kamioka_adn_es"])
-    exact = budget(**kwargs)["Budget"].set_index(["Quantity", "Source"])
+    exact = budget(**kwargs, probabilities=Radial())["Budget"].set_index(["Quantity", "Source"])
     table = budget(**kwargs, probabilities=engine.TableProbabilities(APP))["Budget"].set_index(["Quantity", "Source"])
     assert list(table.index) == list(exact.index)
     assert np.allclose(table.Central, exact.Central, rtol=5e-3)

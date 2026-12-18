@@ -6,9 +6,11 @@ Same settings as scripts/dune_phase1_rates.py (B16-GS98 8B + hep, MARLEY v1 allo
 parameters centred on the analysis point (dm2_21 = 6e-5 eV^2, sin2_12 = 0.304, sin2_13 = 0.022) and the errors of each
 parameter set (sin2_13: +-0.00056). A_DN = 2 (N - D) / (N + D) of the CC rate, no detector response, no threshold.
 
-Two sources are reported, as in ``snufish budget``:
+Three sources are reported, as in ``snufish budget``:
 
 * oscillation parameters: standard deviation of A_DN over draws of (dm2_21, sin2_12, sin2_13), relative to the central A_DN;
+* Earth density near the detector (sampled, one row per term of reference/earth/near_detector_density.yaml: crust
+  density, Moho depth, lithospheric mantle, Ye, deep Earth), A_DN at +-1 sigma of each term (docs/methods.md);
 * Earth model: the range of A_DN over the state-of-the-art Earth models (reference/status.yaml: PREM with the CRUST1.0
   column under the detector, and with the CRUST1.0 crust along every night trajectory), relative to the central value.
   The "legacy spread" over every selectable model, approximations included, is printed for context only.
@@ -51,7 +53,7 @@ def main():
     args = parser.parse_args()
     for set_name in args.sets:
         for r in budget(set_name, args.n):
-            print(f"{set_name:20s} {r['Source']:32s} {r['Kind']:14s} A_DN = {r['Central']:.4f}  "
+            print(f"{set_name:20s} {r['Source']:58s} {r['Kind']:14s} A_DN = {r['Central']:.4f}  "
                   f"relative = {r['Relative']:.4f}")
 
 
